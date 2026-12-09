@@ -14,9 +14,7 @@ export default function PortfolioAssistant() {
 	const [error, setError] = useState("");
 	const conversationRef = useRef<HTMLDivElement>(null);
 
-	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		const question = draft.trim();
+	const sendQuestion = async (question: string) => {
 		if (!question || isSending) return;
 
 		const nextMessages: ChatMessage[] = [...messages, { role: "user", content: question }];
@@ -44,6 +42,11 @@ export default function PortfolioAssistant() {
 		} finally {
 			setIsSending(false);
 		}
+	};
+
+	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		void sendQuestion(draft.trim());
 	};
 
 	useEffect(() => {
@@ -116,8 +119,9 @@ export default function PortfolioAssistant() {
 								<button
 									type="button"
 									key={question}
-									onClick={() => setDraft(question)}
-									className="block w-fit max-w-full rounded-full border border-border px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+									onClick={() => void sendQuestion(question)}
+									disabled={isSending}
+									className="block w-fit max-w-full rounded-full border border-border px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50"
 								>
 									{question}
 								</button>
