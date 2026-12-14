@@ -2,6 +2,7 @@ import {
 	certificationsData,
 	educationData,
 	experienceData,
+	leadershipHighlights,
 	profile,
 	projectsData,
 	skillsData,
@@ -14,6 +15,7 @@ export const assistantProfile = [
 	`Name: ${profile.name}`,
 	`Role: ${profile.title}`,
 	`Location: ${profile.location}`,
+	`Career preferences: ${profile.careerPreferences.summary} Preferred locations: ${profile.careerPreferences.locations.join(", ")}.`,
 	`Summary: ${profile.summary}`,
 	"",
 	"Experience:",
@@ -48,4 +50,6 @@ export const assistantProfile = [
 		(certification) =>
 			`${certification.title}, issued by ${certification.issuer} (${certification.issuedOn}). ${certification.description}`,
 	),
+	"Leadership & Community:",
+	...leadershipHighlights.map((highlight) => `${highlight.title}: ${highlight.description}`),
 ].join("\n");

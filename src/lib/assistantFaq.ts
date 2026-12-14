@@ -4,6 +4,8 @@ import {
 	profile,
 	projectsData,
 	certificationsData,
+	leadershipHighlights,
+	skillsData,
 } from "@/data/data";
 
 type Preset = { triggers: string[]; answer: string };
@@ -18,9 +20,20 @@ const canvaAnswer = canva
 	? [canva.description[0], canva.description[1], canva.description[2]].filter(Boolean).join(" ")
 	: "The portfolio does not currently include details about Canva.";
 const liivelyAnswer = liively
-	? [liively.description[0], liively.description[2]].filter(Boolean).join(" ")
+	? liively.description.join(" ")
 	: "The portfolio does not currently include details about Liively.";
 const education = educationData[0];
+const awsAnswer = clients
+	.filter((client) => client.tools.some((tool) => /aws|amazon/i.test(tool)))
+	.map((client) => `${client.name}: ${client.description.join(" ")}`)
+	.join(" ");
+const achievementAnswer = [
+	canva?.description.find((detail) => detail.includes("600K monthly publishes")),
+	liively?.description.find((detail) => detail.includes("10,000 concurrent users")),
+	readyTech?.description.find((detail) => detail.includes("87% top-3 matching accuracy")),
+	readyTech?.description.find((detail) => detail.includes("72 hours")),
+	...leadershipHighlights.map((highlight) => highlight.description),
+].filter(Boolean).join(" ");
 
 const presets: Preset[] = [
 	{
@@ -34,6 +47,29 @@ const presets: Preset[] = [
 	{
 		triggers: ["what are lavanyas hobbies", "what are her hobbies", "what does lavanya enjoy doing in her free time", "what does she do outside work", "what are lavanyas personal interests"],
 		answer: "Lavanya hasn't listed specific hobbies or free-time activities in her portfolio. Her professional interests include full-stack product development and AI-assisted tools for practical problems like secure publishing, real-time delivery, and candidate screening.",
+	},
+	{
+		triggers: ["what is lavanyas experience with aws", "lavanya aws experience", "aws experience"],
+		answer: awsAnswer || "The portfolio does not currently include details about AWS experience.",
+	},
+	{
+		triggers: ["has lavanya mentored junior engineers", "mentored junior engineers", "mentoring experience"],
+		answer: liively?.description.find((detail) => detail.includes("mentored")) ?? "The portfolio does not currently include details about mentoring.",
+	},
+	{
+		triggers: ["tell me about her generative ai experience", "lavanya generative ai experience", "generative ai experience"],
+		answer: [
+			readyTech?.description.find((detail) => detail.includes("RAG-based")),
+			canva?.description.find((detail) => detail.includes("AI-powered SDLC")),
+		].filter(Boolean).join(" ") || "The portfolio does not currently include details about Generative AI experience.",
+	},
+	{
+		triggers: ["what are her major engineering achievements", "lavanya major engineering achievements", "engineering achievements"],
+		answer: achievementAnswer || profile.summary,
+	},
+	{
+		triggers: ["is she open to opportunities in bengaluru and hyderabad", "is lavanya open to opportunities", "preferred job locations"],
+		answer: `${profile.careerPreferences.summary} Preferred locations: ${profile.careerPreferences.locations.join(" and ")}.`,
 	},
 	{
 		triggers: ["tell me about her experience", "what experience does lavanya have", "what kind of work has she done", "professional background", "work experience", "where does she work"],
@@ -57,7 +93,7 @@ const presets: Preset[] = [
 	},
 	{
 		triggers: ["her skills", "what skills does she have", "what technologies does she use", "tech stack", "programming languages", "which tools does she use"],
-		answer: "Her core technologies include React, Next.js, TypeScript, Node.js, NestJS, Python, FastAPI, AWS, GraphQL, MongoDB, PostgreSQL, Amazon Bedrock, and RAG.",
+		answer: `Her technical expertise includes ${skillsData.map((category) => `${category.category}: ${category.skills.map((skill) => skill.name).join(", ")}`).join("; ")}.`,
 	},
 	{
 		triggers: ["education", "where did she study", "what did she study", "degree", "university"],

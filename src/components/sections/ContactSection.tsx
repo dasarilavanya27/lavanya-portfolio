@@ -80,7 +80,7 @@ const ContactSection = () => {
 	return (
         <section
             id="contact"
-            className="py-24 relative min-h-[90vh] scroll-mt-10 bg-secondary/30"
+            className="py-24 relative min-h-[90vh] scroll-mt-10"
         >
             <div className="container mx-auto px-4 md:px-8 max-w-6xl">
                 <motion.div
@@ -90,7 +90,7 @@ const ContactSection = () => {
                     className="mb-16 text-center"
                 >
                     <span className="text-accent font-mono tracking-wider uppercase text-sm mb-2 block">
-                        Reach Out
+                        Contact
                     </span>
                     <h2 className="text-4xl md:text-5xl font-bold font-sans">
                         Let&apos;s Connect
@@ -118,10 +118,13 @@ const ContactSection = () => {
                                 Get in Touch
                             </h3>
                             <p className="text-muted-foreground leading-relaxed">
-                                I&apos;m always open to discussing new
-                                opportunities, creative ideas, or opportunities
-                                to be part of your visions. Feel free to reach
-                                out using the form, or via direct email.
+                                {profile.careerPreferences.summary}
+                            </p>
+                            <p className="mt-4 text-muted-foreground leading-relaxed">
+                                Preferred locations: {profile.careerPreferences.locations.join(" and ")}.
+                            </p>
+                            <p className="mt-4 text-foreground font-medium">
+                                Let&apos;s connect and build something meaningful.
                             </p>
                         </div>
 

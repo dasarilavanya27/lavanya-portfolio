@@ -19,18 +19,24 @@ export const profile = {
 	name: "Lavanya Dasari",
 	title: "Full Stack Software Engineer",
 	location: "Bengaluru, India",
+	careerPreferences: {
+		roles: ["Full Stack Software Engineer", "Software Development Engineer"],
+		locations: ["Bengaluru", "Hyderabad, India"],
+		summary:
+			"I'm open to Full Stack Software Engineer and Software Development Engineer opportunities where I can contribute to scalable products, solve complex engineering challenges, and collaborate with talented teams.",
+	},
 	email: "lavanya.dasari2702@gmail.com",
 	phone: "+91 8125829967",
 	linkedin: "https://linkedin.com/in/lavanyadasari",
 	leetcode: "https://leetcode.com/u/Lavanyadasari27/",
 	summary:
-		"I build full-stack products that scale—from secure publishing used by 187K+ people to real-time delivery for 10,000 concurrent users and AI screening cut from 72 hours to 5 minutes.",
+		"I build scalable full-stack applications, distributed backend systems, and AI-powered solutions. With 3+ years of software development experience, I turn complex business requirements into reliable, high-performance products.",
 };
 
 export const metrics = [
-	{ value: "600K", label: "monthly publishes shipped for Canva" },
-	{ value: "10,000", label: "concurrent users at 109 ms median (Liively)" },
-	{ value: "72 h → 5 min", label: "candidate screening time (ReadyTech)" },
+	{ value: "600K+", label: "Monthly Publishes", detail: "Canva integrations" },
+	{ value: "10K", label: "Concurrent Users", detail: "109 ms median response" },
+	{ value: "87%", label: "Matching Accuracy", detail: "RAG evaluation platform" },
 ];
 
 export const resumeDriveLink = "/Dasari_Lavanya__resume.pdf";
@@ -52,35 +58,18 @@ export const educationData: TEducation[] = [
 		link: "https://www.rgukt.ac.in/",
 		year: "June 2019 – June 2023",
 		description: "",
-		coursework: [
-			"AWS Certified AI Practitioner",
-			"Stripe Certified Associate",
-			"Stripe Billing",
-			"Stripe Professional Developer",
-			"Solved 200+ DSA problems on LeetCode",
-			"Led a 50-member team to run an org-level hackathon with 450+ participants across 5 universities",
-		],
-		icon: <FaGraduationCap />,
-	},
-	{
-		degree: "Pre-University Course – MPC",
-		institution: "Rajiv Gandhi University of Knowledge Technologies, Basar",
-		link: "https://www.rgukt.ac.in/",
-		year: "2017 – 2019",
-		description:
-			"My Pre-University Course provided a strong foundation, igniting my passion for technology in engineering.",
 		coursework: [],
 		icon: <FaGraduationCap />,
 	},
+];
+
+export const leadershipHighlights = [
 	{
-		degree: "High School – CBSE",
-		institution: "Atomic Energy Central School, Manuguru",
-		link: "https://aecsmanuguru.edu.in/",
-		year: "2007 – 2017",
+		title: "Organization-Level Hackathon Leadership",
+		teamSize: "50-member team",
+		reach: "450+ participants across 5 universities",
 		description:
-			"My schooling under the CBSE curriculum built a strong academic foundation and encouraged holistic development through extracurricular activities.",
-		coursework: [],
-		icon: <FaGraduationCap />,
+			"Led a 50-member team to run an organization-level hackathon with 450+ participants across five universities.",
 	},
 ];
 
@@ -121,10 +110,11 @@ export const experienceData: TExperience[] = [
 				logo: "",
 				tools: ["React", "NestJS", "GraphQL", "MongoDB", "AWS", "Stripe"],
 				description: [
+					"Led end-to-end feature delivery, mentored a junior engineer through code reviews and pair programming, and collaborated directly with clients to translate business requirements into technical solutions.",
 					"Engineered a real-time delivery assignment system using NestJS and GraphQL subscriptions, implementing priority-based dispatch logic and live order tracking.",
 					"Designed multi-order batching (2–3 orders per trip) to cut transit time at peak volume.",
 					"Built a scalable backend using AWS ECS Fargate, SQS, SNS, S3 and Cognito, supporting 10,000 concurrent users at 109 ms median response time.",
-					"Integrated Stripe payment workflows and AWS services to support 10,000+ orders with 100% platform uptime.",
+					"Integrated Stripe payment workflows and AWS services to support 10,000+ orders.",
 				],
 			},
 			{
@@ -176,6 +166,20 @@ export const projectsData: TProject[] = [
 			"GitHub Actions CI/CD with Jest automates build and deployment.",
 		],
 	},
+	{
+		title: "Discover Lavanya",
+		description:
+			"An interactive portfolio assistant that helps visitors explore Lavanya's experience, skills, and projects through curated answers and grounded responses to custom questions.",
+		image: "",
+		technologies: ["Next.js", "React", "TypeScript", "OpenAI Responses API"],
+		github: "",
+		live: "",
+		highlights: [
+			"Answers questions about Lavanya's experience, skills, projects, and education from portfolio content.",
+			"Uses curated answers for common questions and OpenAI for custom questions grounded in her profile.",
+			"Daily custom-question limits help control API usage, with optional Redis-backed counting.",
+		],
+	},
 ];
 
 const skill = (name: string, icon: string) => ({ name, icon });
@@ -190,19 +194,31 @@ export const skillsData: SkillCategory[] = [
 	},
 	{
 		category: "Backend",
-		skills: [skill("Node.js", "devicon:nodejs"), skill("NestJS", "devicon:nestjs"), skill("Express.js", "mdi:server"), skill("GraphQL", "simple-icons:graphql"), skill("REST APIs", "mdi:api"), skill("Microservices", "carbon:cloud-services"), skill("Distributed Systems", "carbon:network-3"), skill("OAuth 2.0", "mdi:shield-key")],
+		skills: [skill("Node.js", "devicon:nodejs"), skill("NestJS", "devicon:nestjs"), skill("Express.js", "mdi:server"), skill("FastAPI", "simple-icons:fastapi"), skill("GraphQL", "simple-icons:graphql"), skill("REST APIs", "mdi:api"), skill("Microservices", "carbon:cloud-services")],
+	},
+	{
+		category: "Architecture & Design",
+		skills: [skill("System Design", "mdi:sitemap"), skill("LLD", "mdi:vector-square"), skill("Multi-tenant Architecture", "carbon:cloud-services"), skill("Distributed Systems", "carbon:network-3"), skill("SOLID", "mdi:shape-outline"), skill("Design Patterns", "mdi:shape-plus")],
+	},
+	{
+		category: "Authentication & Security",
+		skills: [skill("OAuth 2.0", "mdi:shield-key"), skill("RBAC", "mdi:account-key"), skill("AWS Cognito", "skill-icons:aws-dark"), skill("Authorization", "mdi:shield-check")],
 	},
 	{
 		category: "Cloud & DevOps",
-		skills: [skill("AWS", "skill-icons:aws-dark"), skill("AWS Lambda", "skill-icons:aws-dark"), skill("Amazon ECS", "skill-icons:aws-dark"), skill("Amazon S3", "skill-icons:aws-dark"), skill("Amazon SQS", "skill-icons:aws-dark"), skill("Amazon SNS", "skill-icons:aws-dark"), skill("Amazon Cognito", "skill-icons:aws-dark"), skill("Docker", "devicon:docker"), skill("CI/CD", "carbon:continuous-deployment"), skill("GitHub Actions", "devicon:githubactions"), skill("Amazon Bedrock", "skill-icons:aws-dark")],
+		skills: [skill("AWS", "skill-icons:aws-dark"), skill("ECS Fargate", "skill-icons:aws-dark"), skill("S3", "skill-icons:aws-dark"), skill("Lambda", "skill-icons:aws-dark"), skill("SQS", "skill-icons:aws-dark"), skill("SNS", "skill-icons:aws-dark"), skill("CloudWatch", "skill-icons:aws-dark"), skill("Docker", "devicon:docker"), skill("CI/CD", "carbon:continuous-deployment"), skill("GitHub Actions", "devicon:githubactions")],
 	},
 	{
 		category: "Databases",
-		skills: [skill("MySQL", "devicon:mysql"), skill("PostgreSQL", "devicon:postgresql"), skill("MongoDB", "devicon:mongodb")],
+		skills: [skill("MySQL", "devicon:mysql"), skill("PostgreSQL", "devicon:postgresql"), skill("MongoDB", "devicon:mongodb"), skill("pgvector", "mdi:vector-square")],
 	},
 	{
-			category: "GenAI & Tools",
-			skills: [skill("RAG", "carbon:machine-learning-model"), skill("LangChain", "simple-icons:langchain"), skill("Vector Search", "uis:vector-square"), skill("Embeddings", "mdi:layers-outline"), skill("Claude", "simple-icons:claude"), skill("Jira MCP", "hugeicons:api"), skill("Stripe", "simple-icons:stripe"), skill("Jest", "mdi:flask"), skill("TDD", "mdi:test-tube"), skill("System Design", "mdi:sitemap")],
+		category: "Generative AI",
+		skills: [skill("RAG", "carbon:machine-learning-model"), skill("LangChain", "simple-icons:langchain"), skill("Amazon Bedrock", "skill-icons:aws-dark"), skill("Claude", "simple-icons:claude"), skill("Vector Search", "mdi:vector-square"), skill("OpenAI API", "simple-icons:openai"), skill("MCP", "hugeicons:api")],
+	},
+	{
+		category: "Engineering Practices",
+		skills: [skill("Jest", "mdi:flask"), skill("TDD", "mdi:test-tube"), skill("Code Reviews", "mdi:code-braces"), skill("Production Monitoring", "mdi:monitor-eye"), skill("Incident Response", "mdi:alert-circle-outline"), skill("Pair Programming", "mdi:account-group")],
 	},
 ];
 

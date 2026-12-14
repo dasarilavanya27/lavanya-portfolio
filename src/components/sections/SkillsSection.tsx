@@ -12,15 +12,15 @@ const SkillsSection = () => {
 	return (
         <section
             id="skills"
-            className="py-24 relative scroll-mt-10 bg-secondary/30"
+            className="py-24 relative scroll-mt-10"
         >
             <div className="container mx-auto px-4 md:px-8 max-w-6xl">
                 <div className="mb-16 text-center">
                     <span className="text-accent font-mono tracking-wider uppercase text-sm mb-2 block">
-                        My Arsenal
+                        Core Capabilities
                     </span>
                     <h2 className="text-4xl md:text-5xl font-bold font-sans">
-                        Technical Skills
+                        Technical Expertise
                     </h2>
                     <motion.div 
                         initial={{ scaleX: 0 }} 

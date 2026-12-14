@@ -119,7 +119,7 @@ const ProjectsSection = () => {
 			<div className="container mx-auto px-4 md:px-8 max-w-6xl">
 				<div className="mb-20 text-center">
                     <span className="text-accent font-mono tracking-wider uppercase text-sm mb-2 block">Project Showcase</span>
-					<h2 className="text-4xl md:text-5xl font-bold font-sans">Innovative Projects</h2>
+					<h2 className="text-4xl md:text-5xl font-bold font-sans">Featured Projects</h2>
                     <motion.div 
                         initial={{ scaleX: 0 }} 
                         whileInView={{ scaleX: 1 }} 
