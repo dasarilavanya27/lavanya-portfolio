@@ -7,6 +7,7 @@ import { FaExternalLinkAlt } from "react-icons/fa";
 import { certificationsData, educationData } from "@/data/data";
 import CertificationCard from "@/components/cards/CertificationCard";
 import { TEducation } from "@/types/types";
+import LeadershipSection from "./LeadershipSection";
 
 const EducationCard = ({
     education,
@@ -88,20 +89,16 @@ const EducationCard = ({
 
 const EducationSection = () => {
     const bachelorsData = educationData[0];
-    const secondaryData = educationData.slice(1);
 
     return (
         <section
             id="education"
-            className="py-24 relative min-h-screen scroll-mt-10 bg-secondary/30"
+            className="py-24 relative min-h-screen scroll-mt-10"
         >
             <div className="container mx-auto px-4 md:px-8 max-w-6xl">
                 <div className="mb-20 text-center">
-                    <span className="text-accent font-mono tracking-wider uppercase text-sm mb-2 block">
-                        Academic Journey
-                    </span>
                     <h2 className="text-4xl md:text-5xl font-bold font-sans">
-                        My Education
+                        Education
                     </h2>
                     <motion.div 
                         initial={{ scaleX: 0 }} 
@@ -126,20 +123,7 @@ const EducationSection = () => {
                         />
                     </motion.div>
                 </div>
-
-                <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
-                    {secondaryData.map((edu, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                        >
-                            <EducationCard education={edu} />
-                        </motion.div>
-                    ))}
-                </div>
+                <LeadershipSection />
 
                 <div className="mt-24">
                     <div className="mb-16 text-center">
@@ -147,7 +131,7 @@ const EducationSection = () => {
                             Credentials
                         </span>
                         <h3 className="text-4xl md:text-5xl font-bold font-sans">
-                            My Certifications
+                            Professional Certifications
                         </h3>
                         <motion.div
                             initial={{ scaleX: 0 }}

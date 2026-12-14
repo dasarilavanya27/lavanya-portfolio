@@ -3,6 +3,7 @@ import ExperienceSection from "@/components/sections/ExperienceSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import EducationSection from "@/components/sections/EducationSection";
+import LeadershipSection from "@/components/sections/LeadershipSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
@@ -16,6 +17,7 @@ export default function Home() {
             {/* <DSASection /> */}
             <ProjectsSection />
             <EducationSection />
+            <LeadershipSection />
             <ContactSection />
             
             <Footer />

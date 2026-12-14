@@ -4,20 +4,13 @@ import Link from "next/link";
 import { Fade } from "react-awesome-reveal";
 import { motion } from "framer-motion";
 import { FaDownload } from "react-icons/fa";
-import { TypeAnimation } from "react-type-animation";
 import Image from "next/image";
 
 import SocialHandle from "@/components/SocialHandle";
 import { Button } from "@/components/ui/button";
-import { metrics, profile, resumeDriveLink, heroTitles } from "@/data/data";
+import { metrics, profile, resumeDriveLink } from "@/data/data";
 
 const HeroSection = () => {
-	const typeAnimationSequence = [
-		"A",
-		0,
-		...heroTitles.flatMap((text) => [text, 500]),
-	];
-
 	return (
         <section
             id="hero"
@@ -42,21 +35,14 @@ const HeroSection = () => {
                             </h1>
                         </Fade>
 
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.5, duration: 1 }}
-                            className="mb-6 min-h-[44px] text-xl font-bold text-foreground sm:text-2xl md:text-3xl"
-                        >
-                            <TypeAnimation
-                                preRenderFirstString
-                                sequence={typeAnimationSequence}
-                                speed={50}
-                                deletionSpeed={30}
-                                repeat={Infinity}
-                                className="custom-cursor font-sans"
-                            />
-                        </motion.div>
+						<motion.p
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ delay: 0.5, duration: 1 }}
+							className="mb-6 text-xl font-semibold text-foreground sm:text-2xl md:text-3xl"
+						>
+							{profile.title}
+						</motion.p>
 
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -81,9 +67,12 @@ const HeroSection = () => {
                                     <p className={`whitespace-nowrap font-bold tracking-tight text-foreground ${metric.value.includes("→") ? "text-lg sm:text-xl md:text-2xl" : "text-2xl md:text-3xl"}`}>
                                         {metric.value}
                                     </p>
-                                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground md:text-sm">
-                                        {metric.label}
-                                    </p>
+									<p className="mt-1 text-xs font-semibold leading-relaxed text-muted-foreground md:text-sm">
+										{metric.label}
+									</p>
+									<p className="text-[11px] leading-relaxed text-muted-foreground/80 md:text-xs">
+										{metric.detail}
+									</p>
                                 </div>
                             ))}
                         </motion.div>
@@ -92,29 +81,19 @@ const HeroSection = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 1, duration: 0.8 }}
-                            className="flex flex-col sm:flex-row items-center gap-8 justify-center xl:justify-start"
+							className="flex flex-col items-center gap-6 justify-center sm:flex-row xl:justify-start"
                         >
-                            <SocialHandle />
-
-                            <Link
-                                href={resumeDriveLink}
-                                passHref
-                                legacyBehavior
-                            >
-                                <a
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center"
-                                >
-                                    <Button
-                                        size="lg"
-                                        className="w-full sm:w-auto flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white dark:text-[#17151f] dark:hover:bg-[#a88af5] shadow-[0_0_20px_rgba(118,86,214,0.18)] hover:shadow-[0_0_30px_rgba(118,86,214,0.32)] dark:shadow-[0_0_20px_rgba(182,156,255,0.24)] dark:hover:shadow-[0_0_30px_rgba(182,156,255,0.42)] transition-all rounded-full px-8 py-6 text-lg font-semibold"
-                                    >
-                                        <FaDownload className="mr-2 h-5 w-5" />
-                                        RESUME
-                                    </Button>
-                                </a>
-                            </Link>
+							<SocialHandle />
+							<Link href={resumeDriveLink} target="_blank" rel="noopener noreferrer">
+								<Button
+									variant="custom"
+									size="lg"
+									className="h-16 rounded-full px-8 text-lg font-bold !text-[#17151f] sm:text-xl"
+								>
+									<FaDownload className="mr-3 h-5 w-5" />
+									Download Resume
+								</Button>
+							</Link>
                         </motion.div>
                     </div>
 

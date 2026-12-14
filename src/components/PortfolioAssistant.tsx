@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { assistantSuggestedQuestions, PORTFOLIO_ASSISTANT_ASK_EVENT } from "@/lib/assistantEvents";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -13,10 +14,9 @@ export default function PortfolioAssistant() {
 	const [isSending, setIsSending] = useState(false);
 	const [error, setError] = useState("");
 	const conversationRef = useRef<HTMLDivElement>(null);
+	const sendQuestionRef = useRef<(question: string) => void>(() => undefined);
 
-	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		const question = draft.trim();
+	const sendQuestion = async (question: string) => {
 		if (!question || isSending) return;
 
 		const nextMessages: ChatMessage[] = [...messages, { role: "user", content: question }];
@@ -45,6 +45,25 @@ export default function PortfolioAssistant() {
 			setIsSending(false);
 		}
 	};
+	sendQuestionRef.current = (question) => { void sendQuestion(question); };
+
+	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		void sendQuestion(draft.trim());
+	};
+
+	useEffect(() => {
+		const handleSuggestedQuestion = (event: Event) => {
+			const question = (event as CustomEvent<{ question?: string }>).detail?.question?.trim();
+			if (!question || question.length > 600) return;
+
+			setIsOpen(true);
+			sendQuestionRef.current(question);
+		};
+
+		window.addEventListener(PORTFOLIO_ASSISTANT_ASK_EVENT, handleSuggestedQuestion);
+		return () => window.removeEventListener(PORTFOLIO_ASSISTANT_ASK_EVENT, handleSuggestedQuestion);
+	}, []);
 
 	useEffect(() => {
 		if (!isOpen) return;
@@ -108,16 +127,13 @@ export default function PortfolioAssistant() {
 
 						<div className="space-y-2">
 							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">You could ask</p>
-							{[
-								"Can you tell me about Lavanya?",
-								"What kind of work has she done?",
-								"What is Lavanya interested in building?",
-							].map((question) => (
+							{assistantSuggestedQuestions.map((question) => (
 								<button
 									type="button"
 									key={question}
-									onClick={() => setDraft(question)}
-									className="block w-fit max-w-full rounded-full border border-border px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+									onClick={() => void sendQuestion(question)}
+									disabled={isSending}
+									className="block w-fit max-w-full rounded-full border border-border px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50"
 								>
 									{question}
 								</button>

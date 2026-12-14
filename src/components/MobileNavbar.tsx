@@ -37,6 +37,9 @@ const MobileNavbar = () => {
 		setIsOpen(false); // Close the menu
 		
 		setTimeout(() => {
+			if (window.location.hash !== path) {
+				window.history.pushState(null, "", path);
+			}
 			const targetId = path.replace('#', '');
 			const element = document.getElementById(targetId);
 			if (element) {

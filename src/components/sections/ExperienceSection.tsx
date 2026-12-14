@@ -221,7 +221,7 @@ const ExperienceSection = () => {
 		<section id="experience" className="py-24 relative scroll-mt-10">
 			<div className="container mx-auto px-4 md:px-8 max-w-5xl">
 				<div className="mb-16 text-center">
-					<span className="text-accent font-mono tracking-wider uppercase text-sm mb-2 block">My Career Path</span>
+					<span className="text-accent font-mono tracking-wider uppercase text-sm mb-2 block">Professional Journey</span>
 					<h2 className="text-4xl md:text-5xl font-bold font-sans">Professional Experience</h2>
 					<motion.div 
                         initial={{ scaleX: 0 }} 
