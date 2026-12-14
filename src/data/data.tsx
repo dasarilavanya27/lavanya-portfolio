@@ -172,8 +172,8 @@ export const projectsData: TProject[] = [
 			"An interactive portfolio assistant that helps visitors explore Lavanya's experience, skills, and projects through curated answers and grounded responses to custom questions.",
 		image: "",
 		technologies: ["Next.js", "React", "TypeScript", "OpenAI Responses API"],
-		github: "",
-		live: "",
+		github: "https://github.com/dasarilavanya27/lavanya-portfolio",
+		live: "https://lavanya-dasari.vercel.app",
 		highlights: [
 			"Answers questions about Lavanya's experience, skills, projects, and education from portfolio content.",
 			"Uses curated answers for common questions and OpenAI for custom questions grounded in her profile.",
