@@ -11,6 +11,9 @@ const Navbar = () => {
 
 	const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, path: string) => {
 		e.preventDefault();
+		if (window.location.hash !== path) {
+			window.history.pushState(null, "", path);
+		}
 		const targetId = path.replace('#', '');
 		const element = document.getElementById(targetId);
 		if (element) {
